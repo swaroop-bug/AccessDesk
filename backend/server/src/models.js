@@ -15,7 +15,8 @@ export const Request = model('Request', new Schema({
   reason: { type: String, required: true, trim: true, maxlength: 500 },
   days: { type: Number, required: true, min: 1, max: 90,
     validate: { validator: Number.isInteger, message: 'days must be a whole number' } },
-  status: { type: String, enum: ['pending', 'approved', 'rejected', 'expired'], default: 'pending' },
+  status: { type: String, enum: ['pending', 'approved', 'rejected', 'expired', 'cancelled', 'revoked'], default: 'pending' },
+  decisionNote: { type: String, trim: true, maxlength: 300 },
   expiresAt: Date,
 }, { timestamps: true }));
 
